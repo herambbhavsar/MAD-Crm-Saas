@@ -1,0 +1,11 @@
+# Hostinger Cloud Startup - Node.js Configuration
+# This file may not be needed if using Hostinger's Node.js app manager
+# But kept for compatibility
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  
+  # If Node.js app is running, proxy requests
+  # Hostinger Node.js manager handles this automatically
+  # This is a fallback configuration
+</IfModule>

@@ -1,0 +1,52 @@
+HOSTINGER UPLOAD CHECKLIST
+==========================
+
+FILES TO UPLOAD:
+----------------
+✅ /app (entire folder)
+✅ /lib (entire folder)
+✅ /prisma (entire folder)
+✅ package.json
+✅ package-lock.json (if exists)
+✅ next.config.js
+✅ tsconfig.json
+✅ server.js
+✅ .htaccess
+✅ vercel.json (optional)
+✅ All other config files
+
+FILES TO EXCLUDE (DO NOT UPLOAD):
+----------------------------------
+❌ node_modules/
+❌ .next/
+❌ .env
+❌ .git/
+❌ *.log
+❌ .DS_Store
+
+AFTER UPLOAD - VIA SSH:
+-----------------------
+1. cd ~/domains/ranksage.in/public_html
+2. npm install --production
+3. npx prisma generate
+4. Verify files uploaded correctly
+
+IN HOSTINGER HPANEL:
+--------------------
+1. Node.js → Create/Configure App
+2. Set Startup File: server.js
+3. Set Environment Variables:
+   - NODE_ENV=production
+   - PORT=3000
+   - DATABASE_URL=mysql://...
+   - JWT_SECRET=[generate new]
+   - NEXT_PUBLIC_APP_URL=https://ranksage.in
+4. Link Domain: ranksage.in
+5. Start App
+6. SSL → Enable for ranksage.in
+
+TEST:
+-----
+Visit: https://ranksage.in
+Should see login page!
+
